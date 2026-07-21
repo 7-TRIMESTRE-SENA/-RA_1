@@ -1,0 +1,80 @@
+1. Observe el documental.
+-Downfall: The Case Against Boeing (Netflix) 
+ 
+2. Tome apuntes de los hechos relacionados con el software, las pruebas, la documentación y la toma de decisiones.
+- Apuntes
+Todo este desastre comenzó por una guerra de plata y competencia. La empresa Boeing necesitaba sacar un avión nuevo rápido para que la competencia (Airbus) no le quitara el negocio. Como diseñar un avión desde cero, toma mucho tiempo y dinero, tomaron una decisión apresurada: coger un avión viejo que ya tenían (el 737) y adaptarle unos motores gigantescos más modernos.
+Ahí arrancaron los problemas:
+•	El fallo del avión: Los nuevos motores eran tan grandes y pesados que se los pusieron más adelante en las alas. Eso cambió la forma de volar del avión: en pleno vuelo, la nariz del avión tendía a levantarse sola, lo que podía hacer que la nave se apagara y se cayera.
+•	El "parche" del software: En vez de rediseñar la estructura para corregir el peligro físico, inventaron un programa de computadora llamado MCAS. La idea era sencilla: cuando el avión levantara la nariz solo, el programa actuaría automáticamente para empujarla hacia abajo y nivelarlo.
+¿Por qué ese programa se convirtió en una trampa mortal?
+El programa terminó fallando terriblemente por cómo lo diseñaron y por cómo actuó la empresa:
+1.	Depender de una sola pieza: Diseñaron el programa para tomar decisiones confiando en un solo sensor externo en la nariz del avión (a pesar de que el avión tenía dos). Si ese único sensor fallaba y medía mal, el programa creía que el avión se iba a caer, cuando en realidad volaba perfecto.
+2.	Un programa terco e implacable: Si el sensor daba datos falsos, el programa se volvía loco y empujaba la nariz del avión hacia abajo con muchísima fuerza. Los pilotos intentaban jalar la palanca para subir, pero el programa los desobedecía y volvía a empujar hacia abajo una y otra vez hasta estrellar el avión.
+3.	Le ocultaron todo a los pilotos: Para vender el avión rápido y prometerle a las aerolíneas que no tenían que gastar plata entrenando a sus pilotos en simuladores costosos, Boeing borró la existencia del programa de los manuales. Los pilotos ni siquiera sabían que ese software existía ni cómo apagarlo.
+4.	Cobraban la seguridad como un "extra": La luz de alerta que avisaba si los sensores no coincidían no venía activada por defecto; la vendían como un extra opcional pagado. En los aviones que se estrellaron, esa luz estaba apagada.
+5.	Pruebas malas y a medias: Probaron el sistema asumiendo que un piloto resolvería la falla en solo 4 segundos. Además, cuando le aumentaron la potencia al programa a mitad del desarrollo para que fuera más agresivo, no volvieron a revisar ni a probar si eso era peligroso.
+6.	Presión interna y falta de control: Los jefes priorizaron complacer a Wall Street y ahorrar costos. Presionaron a sus propios ingenieros e inspectores para que aprobaran todo rápido.
+7.	Culpar a otros en vez de corregir: Después del primer accidente (Lion Air), Boeing prefirió echarle la culpa al mantenimiento y a los pilotos en lugar de admitir que el software estaba mal y detener los vuelos. Eso provocó un segundo accidente idéntico cinco meses después (Ethiopian Airlines).
+Las terribles consecuencias en cifras sencillas
+•	346 vidas perdidas en dos accidentes fatales que se pudieron evitar.
+•	Más de 20.000 millones de dólares perdidos en multas, demandas, indemnizaciones y contratos cancelados.
+•	Todos los aviones parados en tierra sin poder volar por casi dos años.
+•	Reputación destruida: Pasaron de ser la empresa de aviación más respetada del mundo a un ejemplo de codicia e irresponsabilidad.
+La gran lección de todo esto
+Un software jamás debe usarse como un "parche mágico" para tapar un problema físico o de diseño mal hecho. Omitir pruebas, ocultarle información al usuario final para ahorrar plata y apurar las entregas por presión de la gerencia solo lleva al desastre
+
+
+3. Responda las preguntas de forma individual.
+---Preguntas y Respuestas 
+
+1. ¿Cuál fue el problema principal: el avión, el software o ambos? Justifique.
+Fue de ambos 
+1.Por el lado del avión, los problemas físicos fueron que le pusieron unos motores nuevos más grandes y más adelante en las alas. Esto ocasionó que el avión tuviera la tendencia física de empujar la nariz hacia arriba solo en el aire, lo que podía hacer que perdiera fuerza y se cayera.
+2.Por el lado del software, la empresa creó un programa (el MCAS) para corregir ese problema del avión automáticamente y empujar la nariz hacia abajo. El problema fue que el software se diseñó tan mal que dependía de un solo sensor externo para tomar decisiones. Esto ocasionó que, cuando ese único sensor fallaba y daba datos falsos, el software se volviera loco y obligara al avión a picar hacia abajo en picada una y otra vez, sin que los pilotos pudieran detenerlo
+2. ¿Qué decisiones de la empresa aumentaron el riesgo del proyecto?
+•	Pensar solo en la plata: Prefirieron recortar costos y complacer a los inversionistas de la bolsa en lugar de enfocarse en hacer un avión seguro desde cero.
+•	Ocultar información para vender más rápido: No le dijeron a las aerolíneas que existía este nuevo software para no tener que pagarles capacitación costosa a los pilotos en simuladores de vuelo.
+•	Volverse más agresivos con el software: Cuando vieron que el software no era suficiente, le dieron más poder para mover el avión bruscamente, pero no se lo contaron a nadie ni volvieron a revisar si eso era peligroso.
+•	Presionar a la gente de control: Presionaron a sus propios ingenieros e inspectores para que aprobaran todo rápido y sin hacer preguntas para no retrasar las entregas.
+3. ¿Qué actividades de aseguramiento de la calidad (QA) considera que no se realizaron o fueron insuficientes?
+•	No probar qué pasaba si algo fallaba: No se preguntaron "¿qué pasa si el sensor se rompe o mide mal?". Confiaron a ciegas en una sola pieza.
+•	No revisar los cambios: Cuando le dieron más fuerza al software a mitad del camino, no se sentaron a revisar de nuevo si la idea completa seguía siendo segura.
+•	Ignorar la experiencia del usuario: No probaron de verdad cómo reaccionaría un piloto real en medio de la confusión, con alarmas sonando por todos lados mientras el software le quitaba el control.
+4. ¿Qué documentos técnicos debieron existir antes de poner el software en producción?
+•	El manual claro del software: Un documento sencillo que explicara qué hacía el programa, de dónde sacaba la información y cómo debía reaccionar ante un fallo.
+•	Una lista detallada de riesgos: Un registro donde estuvieran anotados todos los posibles fallos y la solución que se probó para cada uno.
+•	El manual para los pilotos: La guía oficial del avión donde se explicara que ese programa existía y qué botones tocar para apagarlo si fallaba.
+•	Reportes de pruebas firmados: Papeles reales que demostraran que el sistema fue probado en situaciones de emergencia y que pasó las pruebas con éxito.
+5. ¿Qué tipo de pruebas considera que hacían falta?
+•	Pruebas de fallos a propósito: Dañar el sensor a propósito en las pruebas para ver si el software era capaz de darse cuenta y desactivarse solo.
+•	Pruebas con gente real (Pilotos): Poner a pilotos normales en simuladores, provocarles la falla sin avisarles y medir si realmente podían reaccionar a tiempo.
+•	Pruebas completas desde cero tras cada cambio: Cuando le cambiaron la fuerza al software, debieron haber repetido todas las pruebas de seguridad desde el día uno, no solo dar por hecho que funcionaría.
+6. ¿Quién debe responder cuando un fallo crítico llega a producción?
+Responden todos en cadena:
+•	La alta gerencia: Por crear un ambiente donde importaba más la velocidad y ahorrar dinero que hacer las cosas bien.
+•	Los líderes del proyecto y de calidad: Por permitir que un sistema tan peligroso saliera a la luz sin respaldos de seguridad ni pruebas serias.
+•	Los reguladores del gobierno: Por no inspeccionar a fondo y dejar que la propia empresa se aprobara los permisos a sí misma.
+7. ¿Qué costos produjo la falta de calidad (económicos, legales, humanos y reputacionales)?
+•	Humanos: Lo más grave de todo, la muerte de 346 personas en los dos accidentes.
+•	Económicos: La empresa perdió más de 20.000 millones de dólares por cancelar entregas, indemnizar a las familias y tener todos los aviones detenidos en tierra sin volar por casi dos años.
+•	Legales: Tuvieron que pagar multas millonarias por engañar y ocultarle información a las autoridades.
+•	Reputación: Perder totalmente la confianza del mundo. Pasaron de ser la empresa de aviación más respetada a ser vista como una compañía tramposa.
+8. Si usted fuera QA Lead, ¿qué acciones habría exigido antes de aprobar el despliegue?
+1.	Obligar a usar al menos dos sensores: Exigir que el software no hiciera nada a menos que dos sensores estuvieran de acuerdo con la medida.
+2.	Darle el control siempre al piloto: Si el piloto intenta corregir el avión, el software debe apagarse inmediatamente y no volver a molestar.
+3.	Poner todo en el manual: No firmar la salida del software hasta que la explicación de su funcionamiento estuviera escrita en la guía de los pilotos.
+4.	Alertas visibles por defecto: Hacer que la luz de aviso en el tablero cuando falla un sensor fuera obligatoria y gratuita para todos los aviones, no un cobro extra.
+9. Relacione el caso con su proyecto ADSO. ¿Qué riesgos similares podrían presentarse?
+•	Confiar en un solo dato sin validar: Que nuestro sistema reciba un dato mal ingresado o una falla de internet y, en lugar de mostrar un mensaje de error, colapse o dañe la base de datos.
+•	Abonar terreno a las prisas: Decidir no hacer pruebas a las pantallas o a las funciones porque "se nos acaba el tiempo de entregar el proyecto".
+•	No dejar manuales ni documentación: Entregar el programa sin explicarle al cliente o al usuario cómo se usa o qué hacer si sale un error.
+•	Ignorar los pequeños fallos: Ver un error mientras probamos y decir "eso no importa, casi nunca pasa", permitiendo que llegue así al usuario final.
+10. Escriba tres conclusiones sobre la importancia de planificar la calidad desde el inicio del desarrollo.
+1.	La calidad no es un parche al final: No se puede construir algo mal hecho y pretender arreglarlo después con un simple cambio de código; el diseño desde la base tiene que estar bien pensado.
+2.	Es más barato prevenir que arreglar: Corregir una falla mientras estás dibujando o programando toma minutos; arreglarla cuando el usuario ya tiene el producto en la mano te puede costar la quiebra o arruinar tu reputación.
+3.	Decir "NO" a tiempo salva proyectos: El equipo de calidad debe tener el carácter de detener un lanzamiento si las cosas no son seguras, sin importar la prisa que tenga la jefatura. 
+
+4. Socialice las respuestas con su equipo (proyecto formativo) Vídeo: Grabar el debate y subirlo a su drive del portafolio del aprendiz o a youtube como oculto o privado (si escoge la opción privada debe compartirlo conmigo, en youtube esta una opcion compartir con y ahí debe colocar mi correo: ing.isamar.sn@gmail.com).
+
+5. Elabore una reflexión grupal (proyecto formativo)
